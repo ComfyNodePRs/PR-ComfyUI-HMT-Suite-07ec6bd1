@@ -8,16 +8,19 @@ on:
     paths:
       - "pyproject.toml"
 
+permissions:
+  contents: write
+  id-token: write
+  issues: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      id-token: write
+    if: ${{ github.repository_owner == 'tuyenhm68' }}
     steps:
       - uses: actions/checkout@v4
       
       - name: Publish to Comfy Registry
-        uses: Comfy-Org/publish-node-action@main
+        uses: Comfy-Org/publish-node-action@v1
         with:
           personal_access_token: ${{ secrets.COMFY_REGISTRY_TOKEN }}
